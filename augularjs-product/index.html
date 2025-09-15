@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html ng-app="productApp">
+<head>
+  <meta charset="utf-8">
+  <title>Product App - AngularJS</title>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="app.js"></script>
+</head>
+<body ng-controller="ProductController">
+
+  <h1>Quản lý sản phẩm</h1>
+
+  <form ng-submit="saveProduct()">
+    <input type="text" ng-model="currentProduct.name" placeholder="Tên sản phẩm" required>
+    <input type="number" ng-model="currentProduct.price" placeholder="Giá" required>
+    <button type="submit">{{ currentProduct.id ? "Cập nhật" : "Thêm mới" }}</button>
+    <button type="button" ng-click="resetForm()">Hủy</button>
+  </form>
+
+  <hr>
+
+  <table border="1" cellpadding="8">
+    <thead>
+      <tr>
+        <th>Id</th>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr ng-repeat="p in products">
+        <td>{{p.id}}</td>
+        <td>{{p.name}}</td>
+        <td>{{p.price | currency}}</td>
+        <td>
+          <button ng-click="editProduct(p)">Sửa</button>
+          <button ng-click="deleteProduct(p.id)">Xóa</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>
